@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Nouf</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #f7d9e3, #cdb4db);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* soft grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* container */
+.moment {
+  width: 340px;
+  padding: 34px;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+}
+
+/* heart */
+.heart {
+  font-size: 28px;
+  opacity: 0.6;
+  margin-bottom: 18px;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+/* text */
+#text {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #3a2e39;
+  min-height: 160px;
+}
+
+/* final question */
+.question {
+  margin-top: 26px;
+  font-size: 17.5px;
+  font-weight: 500;
+  color: #6d2e46;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+.show {
+  opacity: 1;
+}
+
+/* subtle floating dots */
+.dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: drift 10s infinite ease-in-out;
+}
+
+@keyframes drift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-80px); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="فضل شاكر - أحلى رسمه  Fadel Chaker - Ahla Rasma 2025.mp3">
+</audio>
+
+<div class="moment">
+  <div class="heart">♡</div>
+  <div id="text"></div>
+  <div class="question" id="question">
+    Nouf… would you be mine forever?
+  </div>
+</div>
+
+<script>
+const textEl = document.getElementById("text");
+const questionEl = document.getElementById("question");
+const music = document.getElementById("music");
+
+const lines = [
+  "Nouf,",
+  "I didn’t make this to be impressive.",
+  "I made it because I didn’t know how else to say this.",
+  "",
+  "You stayed in my thoughts longer than you were supposed to.",
+  "In quiet moments.",
+  "In moments I didn’t expect.",
+  "",
+  "I don’t promise perfection.",
+  "But I promise intention.",
+  "Care.",
+  "And honesty.",
+  "",
+  "And if you ever wondered…",
+  "yes, this is me choosing you."
+];
+
+let line = 0;
+let char = 0;
+
+function typeText() {
+  if (line < lines.length) {
+    if (char < lines[line].length) {
+      textEl.innerHTML += lines[line][char];
+      char++;
+      setTimeout(typeText, 45);
+    } else {
+      textEl.innerHTML += "<br>";
+      char = 0;
+      line++;
+      setTimeout(typeText, 550);
+    }
+  } else {
+    questionEl.classList.add("show");
+  }
+}
+
+document.body.addEventListener("click", () => {
+  music.play();
+  typeText();
+}, { once: true });
+
+/* floating dots */
+for (let i = 0; i < 25; i++) {
+  const d = document.createElement("div");
+  d.className = "dot";
+  d.style.left = Math.random() * 100 + "vw";
+  d.style.top = Math.random() * 100 + "vh";
+  d.style.animationDuration = 8 + Math.random() * 8 + "s";
+  document.body.appendChild(d);
+}
+</script>
+
+</body>
+</html>
